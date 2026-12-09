@@ -30,6 +30,7 @@ public class PlayerHealth : MonoBehaviour
         if (transform.position.y < stats.fallY)
         {
             AudioManager.Play(Sfx.Fall);
+            CameraFollow.Shake(0.15f, 0.15f);
             LoseHeart();
             Respawn();
         }
@@ -52,10 +53,27 @@ public class PlayerHealth : MonoBehaviour
     {
         if (invincible) return;
         AudioManager.Play(Sfx.Hit);
+        // juice: particles, white flash, shake and a tiny freeze
+        Juice.Hit(transform.position + Vector3.up * 0.4f);
+        GetComponent<HitFlash>().Flash();
+        CameraFollow.Shake(0.2f, 0.25f);
+        Juice.HitStop(0.06f);
         LoseHeart();
         float side = transform.position.x < fromPos.x ? -1 : 1;
         GetComponent<PlayerController>().Knockback(new Vector2(stats.knockback.x * side, stats.knockback.y));
         StartCoroutine(Blink());
+    }
+
+    public int MaxHearts()
+    {
+        return stats.maxHearts;
+    }
+
+    // bonus from the rewarded ad
+    public void AddHeart()
+    {
+        if (hearts < stats.maxHearts) hearts++;
+        ui.UpdateHearts(hearts);
     }
 
     void LoseHeart()

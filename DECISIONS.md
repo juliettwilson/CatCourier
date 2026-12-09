@@ -30,6 +30,22 @@ What I asked the AI agent, what it got wrong, what I changed and why.
 2026-11-21  One AudioManager with DontDestroyOnLoad; it only starts a track if it is not already playing, so music does not restart on level reload or next level (checked: time kept going after reload). Repeated sounds get pitch 0.92-1.08, hit and pickup have 2 clips.
 2026-11-21  The agent's editor script for making the mixer failed first (AddGroupToCurrentView crashed because the new mixer has no views). Removed that call; the groups still show in the mixer window.
 
+## Week 13 - Juice pass (done late, on 2026-12-09)
+
+2026-12-09  Asked the agent (Claude) for particles on 5 events (hit, fish pickup, enemy defeat, landing/jump dust, win), screen shake, hit stop and a hit flash. Particles are 5 ParticleSystems made once; events only call Emit(), so nothing is created while playing.
+2026-12-09  Installed URP for the Volume and Shader Graph. The agent first made a URP asset with the 3D Universal renderer: roofs and fish were drawn with the sky texture. Switched to the URP 2D renderer and the sprites are right again.
+2026-12-09  Hit flash is a Shader Graph (Sprite Unlit): texture x vertex color + _FlashColor. The script sets _FlashColor with a MaterialPropertyBlock, so there is no new material on every hit, and the blink alpha from SpriteRenderer.color still works.
+2026-12-09  Hit stop sets Time.timeScale = 0 for 0.05-0.06 s and always gives 1 back, except when the pause menu was opened meanwhile (PauseMenu.paused). Shake and flash use unscaled time so they still move during the freeze.
+2026-12-09  Post-processing: bloom 0.6 (threshold 0.9), contrast +12, saturation +15, vignette 0.28. Kept it soft so enemies and buttons stay readable. Key E turns all effects off/on for the before/after video.
+
+## Week 14-15 - Release sprint
+
+2026-12-09  Asked the agent for kz/ru/en. Loc.cs has all texts, LocText on every Text, language is saved in save.json. The pixel font CatPixel had no Kazakh letters (only Russian), so the agent drew ә ғ қ ң ө ұ ү һ і in the same pixel grid and added them to the font.
+2026-12-09  The settings window was too small for the language row, made it taller (900 -> 1100). The language buttons are copies of the reset button, so the copied "AskReset" click had to be removed from them.
+2026-12-09  AdMob from OpenUPM with ONLY Google test ids. Banner only in the main menu, interstitial only between levels and at least 180 s apart, rewarded "+1 heart" in the pause menu. The heart is given in the reward callback, not when the ad is closed.
+2026-12-09  ObjectPool for crow pebbles. Old Pebble used Destroy(gameObject, lifeTime), which can't be cancelled, so now it counts its life itself and goes back to the pool; an "active" flag stops it from being released twice. PebblePool.usePool can be turned off to see GC Alloc "before" in the Profiler.
+2026-12-09  New scripts were not compiled until Assets > Refresh; GitHub Desktop was removed to free disk space, so commits are made in Terminal.
+
 ## Playtest (fill in)
 
 Tester 1: ___ tries

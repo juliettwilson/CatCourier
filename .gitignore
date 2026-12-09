@@ -97,3 +97,8 @@ InitTestScene*.unity*
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
 
 .DS_Store
+
+# signing keys must never go to the public repo
+*.keystore
+*.jks
+/Builds/

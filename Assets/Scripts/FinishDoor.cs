@@ -15,6 +15,7 @@ public class FinishDoor : MonoBehaviour
             GameUI ui = FindFirstObjectByType<GameUI>();
             ui.ShowDelivered(PlayerHealth.tries);
             AudioManager.Play(Sfx.Win);
+            Juice.Win(transform.position);
 
             // save right after the level
             SaveSystem.CompleteLevel(SaveSystem.selectedLevel, ui.fish);
@@ -29,7 +30,8 @@ public class FinishDoor : MonoBehaviour
         if (SaveSystem.selectedLevel < 2)
         {
             SaveSystem.selectedLevel++;
-            SceneManager.LoadScene("Game");
+            // interstitial only here, between levels (AdsManager checks the 3 minutes)
+            AdsManager.Get().ShowInterstitialBetweenLevels(() => SceneManager.LoadScene("Game"));
         }
         else
         {

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6807556824614557457}
   - component: {fileID: 7685635343257640220}
   - component: {fileID: 5189481460163292330}
+  - component: {fileID: 4640667858200652496}
   m_Layer: 0
   m_Name: Crow
   m_TagString: Untagged
@@ -172,6 +173,19 @@ MonoBehaviour:
   throwSprite: {fileID: 21300000, guid: e97bd483e66a0494682ef3f30178a4e4, type: 3}
   alertIcon: {fileID: 3882761628288113532}
   aimLine: {fileID: 6098742681675796807}
+--- !u!114 &4640667858200652496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 598479302778613968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 089cfdacecda34cbf99c1b6947697eb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  flashTime: 0.12
 --- !u!1 &958733084850436928
 GameObject:
   m_ObjectHideFlags: 0

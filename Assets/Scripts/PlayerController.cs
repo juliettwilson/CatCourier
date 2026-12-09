@@ -38,6 +38,7 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, stats.jumpForce);
             isGrounded = false;
             AudioManager.Play(Sfx.Jump);
+            Juice.Dust(transform.position, 5);
         }
         jumpWasPressed = jumpNow;
 
@@ -61,6 +62,14 @@ public class PlayerController : MonoBehaviour
     {
         rb.linearVelocity = force;
         knockTimer = stats.knockbackTime;
+    }
+
+    // landing dust: only when the cat falls fast enough on the roof
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        ContactPoint2D contact = collision.GetContact(0); // GetContact makes no garbage
+        if (collision.relativeVelocity.y > 4f && contact.normal.y > 0.5f)
+            Juice.Dust(contact.point, 8);
     }
 
     void OnCollisionStay2D(Collision2D collision)

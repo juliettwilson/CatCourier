@@ -22,6 +22,7 @@ public class Fish : MonoBehaviour
         {
             FindFirstObjectByType<GameUI>().AddFish(values.fishPoints);
             AudioManager.Play(Sfx.Pickup);
+            Juice.Pickup(transform.position);
             Destroy(gameObject);
         }
     }

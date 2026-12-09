@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 8919258964452913468}
   - component: {fileID: 4182254270685982830}
   - component: {fileID: 220609873661621262}
+  - component: {fileID: 8532397958892354248}
   m_Layer: 0
   m_Name: Dog
   m_TagString: Untagged
@@ -264,3 +265,16 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b4066f2f09a284f36b4d212e23fdc6ce, type: 3}
   attackSprite: {fileID: 21300000, guid: ff3d7b953840549588e2e8bbd34e352f, type: 3}
   alertIcon: {fileID: 700627174577568685}
+--- !u!114 &8532397958892354248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6830597845582444048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 089cfdacecda34cbf99c1b6947697eb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  flashTime: 0.12

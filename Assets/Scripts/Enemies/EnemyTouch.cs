@@ -16,7 +16,13 @@ public class EnemyTouch : MonoBehaviour
             float bounce = other.GetComponent<PlayerController>().stats.stompBounce;
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, bounce);
             AudioManager.Play(Sfx.EnemyDefeat);
-            Destroy(gameObject);
+            Juice.EnemyDefeat(transform.position);
+            CameraFollow.Shake(0.1f, 0.12f);
+            Juice.HitStop(0.05f);
+            HitFlash flash = GetComponentInParent<HitFlash>();
+            if (flash != null) flash.Flash();
+            GetComponent<Collider2D>().enabled = false;
+            Destroy(gameObject, 0.1f); // a moment to see the white flash
         }
         else
         {

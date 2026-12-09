@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5493626240267765313}
   - component: {fileID: 6024522913741100873}
   - component: {fileID: 1196176860952833560}
+  - component: {fileID: 8187564573447678626}
   m_Layer: 0
   m_Name: Pigeon
   m_TagString: Untagged
@@ -163,6 +164,19 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 079ba3d2604a14de3a8e2a8470010a10, type: 3}
   diveSprite: {fileID: 21300000, guid: 720f64cba49ad45f28d0202f72cb8835, type: 3}
   alertIcon: {fileID: 9046668666876673759}
+--- !u!114 &8187564573447678626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7999158855699066366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 089cfdacecda34cbf99c1b6947697eb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  flashTime: 0.12
 --- !u!1 &9046668666876673759
 GameObject:
   m_ObjectHideFlags: 0

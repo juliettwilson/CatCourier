@@ -5,10 +5,12 @@ public class PauseMenu : MonoBehaviour
 {
     public GameObject pausePanel;
     bool isPaused = false;
+    public static bool paused = false; // hit stop checks this
 
     void Start()
     {
         pausePanel.SetActive(false);
+        paused = false;
         Time.timeScale = 1f;
     }
 
@@ -24,6 +26,7 @@ public class PauseMenu : MonoBehaviour
     public void SetPaused(bool paused)
     {
         isPaused = paused;
+        PauseMenu.paused = paused;
         pausePanel.SetActive(paused);
         Time.timeScale = paused ? 0f : 1f; // time stops
         if (AudioManager.instance != null) AudioManager.instance.SetPaused(paused);
