@@ -34,7 +34,7 @@ public class GameUI : MonoBehaviour
 
     public void ShowTries(int tries)
     {
-        triesText.text = "TRY " + tries;
+        triesText.text = Loc.Get("try", tries);
     }
 
     public void ShowTime(float seconds)
@@ -46,13 +46,13 @@ public class GameUI : MonoBehaviour
 
     public void ShowLevel(int number, string levelName)
     {
-        levelNumberText.text = "LEVEL " + number;
+        levelNumberText.text = Loc.Get("level", number);
         levelNameText.text = levelName;
     }
 
     public void ShowDelivered(int tries)
     {
         deliveredText.SetActive(true);
-        deliveredText.GetComponent<Text>().text = "DELIVERED!\nTRIES: " + tries;
+        deliveredText.GetComponent<Text>().text = Loc.Get("delivered", tries);
     }
 }

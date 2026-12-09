@@ -78,6 +78,6 @@ public class LevelBuilder : MonoBehaviour
 
         Instantiate(doorPrefab, level.doorPosition, Quaternion.identity);
         player.position = level.startPosition;
-        ui.ShowLevel(index + 1, level.levelName);
+        ui.ShowLevel(index + 1, Loc.Get("level" + (index + 1))); // name in the chosen language
     }
 }

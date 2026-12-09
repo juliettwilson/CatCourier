@@ -26,6 +26,7 @@ public static class SaveSystem
             {
                 Debug.Log("No save file, start with defaults");
                 data = new SaveData();
+                FixData(); // sets the language
                 return;
             }
             string json = File.ReadAllText(FilePath);
@@ -51,6 +52,9 @@ public static class SaveSystem
         while (data.bestFish.Count < 3) data.bestFish.Add(0);
         if (data.musicVolume < 0 || data.musicVolume > 1) data.musicVolume = d.musicVolume;
         if (data.sfxVolume < 0 || data.sfxVolume > 1) data.sfxVolume = d.sfxVolume;
+        if (data.language != "kz" && data.language != "ru" && data.language != "en")
+            data.language = Loc.FromSystem(); // first start or broken value
+        Loc.lang = data.language;
     }
 
     public static void Save()
@@ -84,14 +88,16 @@ public static class SaveSystem
         Save();
     }
 
-    // reset progress but keep the settings
+    // reset progress but keep the settings (volume and language)
     public static void ResetProgress()
     {
         float music = Get().musicVolume;
         float sfx = Get().sfxVolume;
+        string lang = Get().language;
         data = new SaveData();
         data.musicVolume = music;
         data.sfxVolume = sfx;
+        data.language = lang;
         Save();
     }
 }

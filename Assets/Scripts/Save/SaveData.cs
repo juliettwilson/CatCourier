@@ -10,4 +10,5 @@ public class SaveData
     public int totalDeliveries = 0;
     public float musicVolume = 0.8f;
     public float sfxVolume = 0.8f;
+    public string language = ""; // kz, ru, en (empty = first start)
 }
