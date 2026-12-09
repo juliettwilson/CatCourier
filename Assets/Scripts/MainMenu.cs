@@ -10,16 +10,26 @@ public class MainMenu : MonoBehaviour
 
     public Button[] levelButtons;   // 3 buttons
     public Text[] levelInfoTexts;   // "BEST: 5" or "LOCKED"
-    public string[] levelNames = { "ROOFTOPS", "MARKET", "CONSTRUCTION" };
     public Slider volumeSlider;  // music
     public Slider sfxSlider;
 
     void Start()
     {
         SaveSystem.Get();
+        AdsManager.Get().ShowBanner(); // banner only in the menu
         levelSelectPanel.SetActive(false);
         settingsPanel.SetActive(false);
         confirmPanel.SetActive(false);
+    }
+
+    void OnEnable()
+    {
+        Loc.OnChanged += RefreshLevels; // "BEST" and "LOCKED" change language too
+    }
+
+    void OnDisable()
+    {
+        Loc.OnChanged -= RefreshLevels;
     }
 
     // PLAY opens the level list
@@ -36,9 +46,9 @@ public class MainMenu : MonoBehaviour
             bool unlocked = SaveSystem.IsUnlocked(i + 1);
             levelButtons[i].interactable = unlocked;
             if (unlocked)
-                levelInfoTexts[i].text = "BEST: " + SaveSystem.data.bestFish[i] + " FISH";
+                levelInfoTexts[i].text = Loc.Get("best", SaveSystem.data.bestFish[i]);
             else
-                levelInfoTexts[i].text = "LOCKED";
+                levelInfoTexts[i].text = Loc.Get("locked");
         }
     }
 
@@ -47,6 +57,7 @@ public class MainMenu : MonoBehaviour
         if (!SaveSystem.IsUnlocked(index + 1)) return;
         SaveSystem.selectedLevel = index;
         PlayerHealth.tries = 1; // new game, count tries again
+        AdsManager.Get().HideBanner(); // no banner while playing
         SceneManager.LoadScene("Game");
     }
 
