@@ -66,8 +66,8 @@ public class Crow : MonoBehaviour
                 sr.sprite = throwSprite;
                 Vector3 start = transform.position + Vector3.up * 0.4f;
                 Vector2 direction = (player.position + Vector3.up * 0.5f - start).normalized;
-                GameObject p = Instantiate(pebblePrefab, start, Quaternion.identity);
-                p.GetComponent<Pebble>().Throw(direction * stats.pebbleSpeed, stats.pebbleLifeTime);
+                Pebble p = PebblePool.Get(pebblePrefab).Take(start); // from the pool, not Instantiate
+                p.Throw(direction * stats.pebbleSpeed, stats.pebbleLifeTime);
                 AudioManager.Play(Sfx.Throw);
                 timer = stats.cooldown;
                 state = State.Cooldown;
